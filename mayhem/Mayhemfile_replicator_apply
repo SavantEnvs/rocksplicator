@@ -1,0 +1,11 @@
+project: savantenvs/rocksplicator
+target: replicator_apply
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/replicator_apply/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz/bin/replicator_apply @@
+    afl: true
+    timeout: 10

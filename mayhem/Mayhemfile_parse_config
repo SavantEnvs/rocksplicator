@@ -1,0 +1,11 @@
+project: savantenvs/rocksplicator
+target: parse_config
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/parse_config/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz/bin/parse_config @@
+    afl: true
+    timeout: 5

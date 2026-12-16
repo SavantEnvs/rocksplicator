@@ -1,0 +1,11 @@
+project: savantenvs/rocksplicator
+target: dbconfig
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/dbconfig/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz/bin/dbconfig @@
+    afl: true
+    timeout: 10

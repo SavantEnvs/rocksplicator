@@ -1,0 +1,2 @@
+db_a00042
+{"dataset":{"db_a":{"ack_mode":0}}}

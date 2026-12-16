@@ -1,0 +1,11 @@
+project: savantenvs/rocksplicator
+target: tgrep
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/tgrep/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz/bin/tgrep --file @@
+    afl: true
+    timeout: 5

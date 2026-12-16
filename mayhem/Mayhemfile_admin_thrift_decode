@@ -1,0 +1,11 @@
+project: savantenvs/rocksplicator
+target: admin_thrift_decode
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/admin_thrift_decode/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz/bin/admin_thrift_decode @@
+    afl: true
+    timeout: 10
